@@ -1,0 +1,111 @@
+<!--JavaScript
+JavaScript is a versatile programming language commonly used in
+web development to create interactive and dynamic content on websites.
+It allows developers to implement complex features such as form validation, 
+animations, and asynchronous data loading--->
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aula13_script</title>
+</head>
+<body>
+    <button id="btnOi"> Exibir Mensagem</button>
+    <p id="saida"></p>
+
+    <!-- Exemplo 1: Evento Click -->
+    <button id="btnAlternarCor">Alternar Cor</button>
+    <p id="textoCor">Clique no botão para alterar minha cor</p>
+
+    <!-- Exemplo 2: Evento Mouseover -->
+    <div id="boxHover" style="width: 200px; height: 100px; background-color: lightblue; margin: 20px 0;">
+        Passe o mouse aqui
+    </div>
+
+    <!-- Exemplo 3: Evento Keydown -->
+    <input type="text" id="inputTecla" placeholder="Digite algo aqui">
+    <p id="saidaTecla">Saída: nenhuma tecla pressionada ainda</p>
+
+
+
+
+
+    <script>
+        function dizerOi(){
+            document.getElementById("saida").textContent = 
+            "oi, tudo bem?";
+        
+        }
+
+
+        function soma (a, b){
+            const soma = a + b;
+                console.log(soma);
+        } 
+        // função tradicional
+
+    soma (10, 20); 
+
+
+        const dobro = (n) => n * 2; 
+        // função de seta
+            
+        document.getElementById("btnOi").addEventListener
+        ("click", dizerOi);
+
+
+    // gere 3 exemplos  curtos de funçoes em JavaScript acionadas por eventos(click, mouseover, keydown) usando addEventListener e manipulaçao de DOM. use nomes claros e comente o código em português.
+
+    // ============================================
+    // EXEMPLO 1: Evento CLICK
+    // ============================================
+    // Função para alternar a cor do texto
+    function alternarCorTexto() {
+        const texto = document.getElementById("textoCor");
+        // Alterna entre duas cores
+        if (texto.style.color === "red") {
+            texto.style.color = "blue";
+        } else {
+            texto.style.color = "red";
+        }
+    }
+    // Adiciona o listener de click ao botão
+    document.getElementById("btnAlternarCor").addEventListener("click", alternarCorTexto);
+
+    // ============================================
+    // EXEMPLO 2: Evento MOUSEOVER e MOUSEOUT
+    // ============================================
+    // Função executada quando o mouse entra na caixa
+    function ao_passar_mouse() {
+        const box = document.getElementById("boxHover");
+        box.style.backgroundColor = "lightcoral";
+        box.textContent = "Mouse está sobre mim!";
+    }
+    // Função executada quando o mouse sai da caixa
+    function ao_sair_mouse() {
+        const box = document.getElementById("boxHover");
+        box.style.backgroundColor = "lightblue";
+        box.textContent = "Passe o mouse aqui";
+    }
+    // Adiciona listeners de mouseover e mouseout
+    document.getElementById("boxHover").addEventListener("mouseover", ao_passar_mouse);
+    document.getElementById("boxHover").addEventListener("mouseout", ao_sair_mouse);
+
+    // ============================================
+    // EXEMPLO 3: Evento KEYDOWN
+    // ============================================
+    // Função para capturar a tecla pressionada
+    function capturar_tecla_pressionada(evento) {
+        const tecla = evento.key; // Obtém o caractere da tecla pressionada
+        const saidaTecla = document.getElementById("saidaTecla");
+        saidaTecla.textContent = "Tecla pressionada: " + tecla;
+    }
+    // Adiciona o listener de keydown ao input
+    document.getElementById("inputTecla").addEventListener("keydown", capturar_tecla_pressionada);
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>arrays e loops</title>
+</head>
+<body>
+  
+    <h2>lista de produtos</h2>
+    <ul id="lista"></ul>
+
+
+    <script>
+        const produtos = ['camisa', 'calça', 'tênis', 'boné'];
+        console.log(produtos[0]);
+
+        const pessoa = {
+            nome: 'Enzo',
+            idade: 18,
+            cidade: 'Rio de Janeiro'
+        }
+
+        const ul = document.getElementById('lista');
+
+        produtos.forEach((produto) => {
+            const li = document.createElement('li');
+            li.textContent = produto;
+            ul.appendChild(li);
+        });
+
+
+    </script>
+    
+</body>
+</html>
